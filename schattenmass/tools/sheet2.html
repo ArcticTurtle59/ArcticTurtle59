@@ -1,0 +1,6 @@
+<body style="margin:0;background:#5a9a50"><canvas id=c width=700 height=1000 style="width:1400px;image-rendering:pixelated"></canvas>
+<script src="../src/01-buf.js"></script><script src="../src/02-figuren.js"></script><script src="../src/03-dinge.js"></script><script src="../src/03b-umgebung.js"></script>
+<script>const t0=performance.now();buildSprites();document.title=(performance.now()-t0|0)+'ms';
+const g=c.getContext('2d');let x=2,y=2,h=0;const put=s=>{if(x+s.width>698){x=2;y+=h+2;h=0}g.drawImage(s,x,y);x+=s.width+2;h=Math.max(h,s.height)};
+const w=o=>o instanceof HTMLCanvasElement?put(o):Object.values(o).forEach(w);
+for(const k of (location.hash.slice(1)||'baum,tanne,haus1,haus2,haus3,haus4,eiche,busch,beere,rosen,gras,farn,blume1,blume2,lupine,sonnenblume,pilz,stein,fels,stein2,stumpf,stamm,schilf,seerose,zaun,zaunV,schild,lampe,topf,fass,kiste,truhe,truheG,brunnen,sonnenuhr,mittag,kuerbis').split(','))w(S[k])</script>
