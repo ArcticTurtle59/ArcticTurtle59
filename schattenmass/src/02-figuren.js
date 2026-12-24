@@ -55,18 +55,18 @@ function drawHead(b, cx, cy, s, p, dir, blink) {
 /* Ganzer Körper. pose: {f:Schrittphase 0-3, arm:'swing'|'up'|null, sleep} */
 function drawPerson(p, dir, pose = {}) {
   return mk(48, 56, 24, 50, b => {
-    const f = pose.f | 0, w = p.wide || 0, lift = f === 1 ? [3, 0] : f === 3 ? [0, 3] : [0, 0], bob = f & 1 ? -1 : 0;
+    const f = pose.f | 0, ph = Math.sin(f * Math.PI / 4), w = p.wide || 0, lift = [Math.round(Math.max(0, ph) * 3.4), Math.round(Math.max(0, -ph) * 3.4)], bob = Math.abs(ph) > .6 ? -1 : 0;
     const L = p.legs || R.boots, T = p.trousers || R.grey, Y = bob, sd = dir === 'side', K = p.coat;
     if (p.dress) b.poly([[17 - w, 38], [31 + w, 38], [33 + w, 49 - lift[0] / 3], [15 - w, 49]], K, { b: -.12 });
     else if (sd) {
-      const sw = f === 1 ? 4 : f === 3 ? -4 : 0;
-      b.rect(22 - sw, 40, 4, 6 - (sw ? 1 : 0), T[1]); b.ell(24.5 - sw, 47 - (sw ? 1 : 0), 4, 2.6, L, { b: -.1 });
-      b.rect(22 + sw, 40, 4, 6, T[2]); b.ell(24.5 + sw, 47.4, 4, 2.6, L);
+      const sw = Math.round(ph * 5), hb = f && f < 4 ? 0 : f ? Math.round(Math.cos(f * Math.PI / 4) * .5 + 1.5) : 0, vb = f && f < 4 ? 2 : 0; // Schwungbein hebt sich
+      const bein = (o, hoch, t, d) => { for (let i = 0; i < 7 - hoch; i++) b.rect(22 + o * i / 6, 39 + i, 4, 1, t); b.ell(24.5 + o, 47.4 - hoch, 4, 2.6, L, d); };
+      bein(-sw, hb, T[1], { b: -.1 }); bein(sw, vb, T[2]);
     } else {
       b.rect(18, 40, 4, 6 - lift[0], T[2]); b.ell(20, 47.4 - lift[0], 3.2, 2.7, L);
       b.rect(26, 40, 4, 6 - lift[1], T[1]); b.ell(28, 47.4 - lift[1], 3.2, 2.7, L);
     }
-    const sw = f === 1 ? 2 : f === 3 ? -2 : 0, arm = pose.arm;
+    const sw = Math.round(ph * 2.4), arm = pose.arm;
     const hand = (x, y) => b.ell(x, y, 2, 2, p.skin, { b: .05 });
     if (sd) { // hinterer Arm
       if (arm === 'swing') { b.ell(30, 34 + Y, 4, 2.6, K, { b: -.2 }); hand(34, 34 + Y); }
@@ -90,18 +90,18 @@ function drawPerson(p, dir, pose = {}) {
       else { b.ell(15.2 - w, 36 + Y + sw, 2.8, 4.8, K); b.ell(32.8 + w, 36 + Y - sw, 2.8, 4.8, K, { b: -.12 }); hand(15 - w, 40.6 + Y + sw); hand(33 + w, 40.6 + Y - sw); }
     }
     if (p.scarf) {
-      const t = f & 1 ? 1 : 0;
-      if (dir === 'up') { b.poly([[21, 32 + Y], [26, 32 + Y], [28 + t, 42 + Y], [23 + t, 43 + Y]], p.scarf); }
-      if (sd) { b.poly([[12 - t * 2, 32 + Y + t], [20, 30 + Y], [20, 34 + Y], [12 - t * 2, 37 + Y + t]], p.scarf); }
+      const t = bob ? 1 : 0, W = p.wehend;
+      if (dir === 'up' && !W) { b.poly([[21, 32 + Y], [26, 32 + Y], [28 + t, 42 + Y], [23 + t, 43 + Y]], p.scarf); }
+      if (sd && !W) { b.poly([[12 - t * 2, 32 + Y + t], [20, 30 + Y], [20, 34 + Y], [12 - t * 2, 37 + Y + t]], p.scarf); }
       b.ell(24, 31 + Y, 7.6, 3, p.scarf);
-      if (dir === 'down') b.poly([[27, 32 + Y], [31, 32 + Y], [31 + t, 39 + Y], [27 + t, 39 + Y]], p.scarf, { b: -.1 });
+      if (dir === 'down' && !W) b.poly([[27, 32 + Y], [31, 32 + Y], [31 + t, 39 + Y], [27 + t, 39 + Y]], p.scarf, { b: -.1 });
     }
     drawHead(b, 24, 19.5 + Y + (p.short || 0), 1, p, dir, pose.blink);
   });
 }
 
 const PEOPLE = {
-  juna: { skin: R.skin, hair: R.auburn, style: 'curly', coat: R.coat, scarf: R.mustard, belt: 1, buttons: 1, trousers: R.wood, band: 1, iris: C('#3c8c74') },
+  juna: { skin: R.skin, hair: R.auburn, style: 'curly', coat: R.coat, scarf: R.mustard, wehend: 1, belt: 1, buttons: 1, trousers: R.wood, band: 1, iris: C('#3c8c74') },
   ottilie: { skin: R.skinP, hair: R.white, style: 'bun', coat: R.plum, dress: 1, scarf: R.teal, glasses: 1, wide: 1 },
   pia: { skin: R.skinD, hair: R.shadow, style: 'long', coat: R.coral, dress: 1, apron: 1, hat: 'scarf', hatR: R.mustard },
   bruno: { skin: R.skin, hair: R.wood, style: 'short', coat: R.cream, apron: 1, hat: 'baker', wide: 2, beard: R.wood },

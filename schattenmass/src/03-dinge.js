@@ -17,7 +17,7 @@ function buildSprites() {
   // Menschen
   for (const k in PEOPLE) {
     const P = PEOPLE[k], o = S[k] = {};
-    for (const d of ['down', 'up', 'side']) o[d] = [0, 1, 2, 3].map(f => drawPerson(P, d, { f }));
+    for (const d of ['down', 'up', 'side']) o[d] = [0, 1, 2, 3, 4, 5, 6, 7].map(f => drawPerson(P, d, { f }));
     o.left = o.side.map(mirrored); o.right = o.side; o.blink = drawPerson(P, 'down', { blink: 1 }); o.face = portrait(P);
     o.hold = drawPerson(P, 'down', { arm: 'up' });
     if (k === 'juna') { o.sw = {}; for (const d of ['down', 'up', 'side']) o.sw[d] = drawPerson(P, d, { arm: 'swing' }); o.sw.right = o.sw.side; o.sw.left = mirrored(o.sw.side); }
@@ -70,7 +70,7 @@ function buildSprites() {
   S.saeule = mk(44, 76, 22, 68, b => { b.ell(22, 64, 18, 8, R.brass, { b: -.1 }); b.rect(9, 14, 26, 50, R.brass[2]); b.rect(9, 14, 6, 50, R.brass[4]); b.rect(15, 14, 6, 50, R.brass[3]); b.rect(31, 14, 4, 50, R.brass[1]); b.ell(22, 14, 17, 7, R.brass, { b: .1 }); b.rect(6, 34, 32, 5, R.slate[3]); b.rect(6, 38, 32, 1, R.slate[1]); });
   // Möbel
   S.bett = mk(44, 68, 22, 62, b => { b.rect(3, 4, 38, 58, R.wood[2]); b.rect(3, 2, 38, 8, R.wood[4]); b.rect(6, 10, 32, 48, R.white[3]); b.ell(22, 17, 12, 6, R.white, { b: .2 }); b.rect(6, 26, 32, 33, R.coral[2]); for (let i = 0; i < 4; i++) b.rect(6 + i * 9, 26, 4, 33, R.coral[3]); b.rect(6, 26, 32, 4, R.white[4]); });
-  S.tisch = mk(68, 50, 34, 44, b => { b.rect(6, 26, 5, 18, R.wood[1]); b.rect(57, 26, 5, 18, R.wood[1]); b.ell(34, 20, 32, 14, R.wood, { b: .05 }); b.ell(34, 18, 28, 11, [R.wood[4]]); b.ell(24, 16, 6, 3.4, R.white); b.rect(42, 8, 6, 10, R.brass[3]); b.ell(45, 8, 3, 4, R.flame, { b: .2 }); });
+  S.tisch = mk(68, 50, 34, 44, b => { b.rect(6, 26, 5, 18, R.wood[1]); b.rect(57, 26, 5, 18, R.wood[1]); b.ell(34, 20, 32, 14, R.wood, { b: .05 }); b.ell(34, 18, 28, 11, [R.wood[4]]); b.ell(24, 16, 6, 3.4, R.white); b.rect(43, 9, 4, 9, R.cream[3]); b.rect(43, 9, 1, 9, R.cream[4]); b.ell(45, 18, 5, 2, R.brass); b.rect(12, 18, 9, 5, R.shellG[2]); b.rect(12, 18, 9, 1, R.shellG[4]); });
   S.regal = mk(68, 72, 34, 66, b => { b.rect(2, 2, 64, 64, R.wood[1]); b.rect(5, 5, 58, 58, R.boots[0]); const r = mulberry(8); for (const y of [22, 42, 62]) { b.rect(4, y, 60, 3, R.wood[3]); for (let x = 7; x < 58;) { const q = r(); if (q < .7) { const h = 10 + r() * 5 | 0, c = [R.coral, R.teal, R.mustard, R.plum, R.slate][r() * 5 | 0]; b.rect(x, y - h, 4, h, c[2]); b.rect(x, y - h, 1, h, c[4]); x += 5; } else { b.ell(x + 5, y - 5, 4.6, 5, R.brass); x += 11; } } } b.rect(2, 2, 64, 3, R.wood[4]); });
   S.ofen = mk(56, 72, 28, 66, b => { b.rect(4, 14, 48, 52, R.stone[2]); for (let y = 16; y < 64; y += 9) for (let x = 4; x < 50; x += 12) b.rect(x + (y % 2) * 5, y, 11, 8, R.stone[3]); b.rect(18, 0, 20, 16, R.stone[2]); b.ell(28, 48, 15, 14, [R.shadow[0]]); b.ell(28, 55, 10, 7, R.flame); b.rect(4, 62, 48, 4, R.stone[1]); });
   S.theke = mk(132, 48, 66, 42, b => { b.rect(2, 12, 128, 30, R.wood[2]); b.rect(2, 6, 128, 10, R.wood[4]); b.rect(2, 6, 128, 2, R.wood[5]); for (let x = 6; x < 126; x += 20) b.rect(x, 20, 16, 18, R.wood[3]); });
@@ -91,5 +91,5 @@ function buildSprites() {
   S.gitterV = mk(28, 80, 14, 74, b => { for (const x of [3, 12, 21]) { b.rect(x, 4, 4, 70, R.brass[2]); b.rect(x, 4, 1, 70, R.brass[4]); } for (const y of [16, 40, 62]) { b.rect(1, y, 26, 5, R.slate[2]); b.rect(1, y, 26, 1, R.slate[4]); } });
   S.gitterH = mk(68, 40, 34, 34, b => { for (let x = 3; x < 66; x += 10) { b.rect(x, 3, 4, 32, R.brass[2]); b.rect(x, 3, 1, 32, R.brass[4]); } for (const y of [10, 25]) { b.rect(1, y, 66, 4, R.slate[2]); b.rect(1, y, 66, 1, R.slate[4]); } });
   S.schatten = [6, 10, 14, 22, 40].map(r => { const c = mk(r * 2 + 2, r + 2, r + 1, r / 2 + 1, b => b.ell(r + 1, r / 2 + 1, r, r / 2, [C('#140c28')]), 1); return c; });
-  buildUmgebung();
+  buildUmgebung(); buildStube();
 }

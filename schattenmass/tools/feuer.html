@@ -1,0 +1,4 @@
+<body style="margin:0;background:#1c1830"><canvas id=c width=560 height=170 style="width:1680px;image-rendering:pixelated"></canvas>
+<script src="../src/01-buf.js"></script><script src="../src/03c-feuer.js"></script><script>const t0=performance.now();FEUER.init();const t1=performance.now();const g=c.getContext('2d');let n=0;
+for(let r=0;r<7;r++){for(const k in FEUER.L)FEUER.hol(k);for(let i=0;i<9;i++){for(const k in FEUER.L)FEUER.L[k].schritt(1/32);n++}for(const k in FEUER.L)FEUER.L[k].malen();const L=FEUER.L;g.drawImage(L.lager.cv,r*80+2,4);g.drawImage(L.kamin.cv,r*80+2,80);g.drawImage(L.fackel0.cv,r*80+2,126);g.drawImage(L.blau.cv,r*80+30,126);}
+document.title=`init ${(t1-t0)|0}ms, alle Feuer ${((performance.now()-t1)/n).toFixed(2)}ms je Schritt`</script>

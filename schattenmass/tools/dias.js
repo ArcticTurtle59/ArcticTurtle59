@@ -1,0 +1,4 @@
+/* Bildschirmfotos der Erzählbilder: node tools/dias.js <ordner> */
+const { chromium } = require('playwright'), path = require('path');
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 720 } }); p.on('pageerror', e => console.log('FEHLER', e.message, (e.stack || '').split('\n').slice(1, 3).join(' | '))); await p.addInitScript(() => { window.TEST = 1; }); await p.goto('file://' + path.resolve(__dirname, '../index.html')); await p.evaluate(() => SM.zeige());
+  for (let n = 1; n <= 8; n++) { await p.evaluate(n => { SM.sp.blende = 0; SM.sp.dia = { t: 0, bild: n, s: ['Erste Zeile des Bildes ' + n, 'Zweite Zeile'] }; for (let i = 0; i < 150; i++) { SM.schritt(); if (i % 5 === 0) SM.zeige(); } }, n); await p.screenshot({ path: `${process.argv[2]}/dia${n}.png` }); } await b.close(); })();

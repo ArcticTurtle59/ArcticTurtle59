@@ -59,6 +59,7 @@ const Ton = (() => {
     lampe: t => { noise(t, .3, .2, 1000, sfx, .6, 3000); osc('sine', 660, t + .05, .4, .09, sfx); osc('sine', 990, t + .12, .45, .07, sfx); }, klein: () => run(['A5', 'F#5', 'D5', 'H4', 'G4', 'E4'], .06, 'triangle', .14), gross: () => run(['E4', 'G4', 'H4', 'D5', 'F#5', 'A5'], .06, 'triangle', .14),
     tuer: t => { noise(t, .3, .3, 260, sfx, 1); osc('triangle', 90, t, .25, .25, sfx, { to: 60 }); }, geloest: () => run(['D5', 'A5', 'G5', 'D6'], .11, 'triangle', .16, .4), fund: () => { run(['G4', 'C5', 'D5', 'G5'], .12, 'triangle', .17, .35); setTimeout(() => ac && [['H5'], ['D6'], ['G5']].forEach(([n]) => osc('sine', freq(n), ac.currentTime, 1, .09, sfx)), 480); },
     funke: t => { noise(t, .16, .15, 3000, sfx, 1.5, 900); osc('sawtooth', 900, t, .13, .05, sfx, { to: 300 }); }, brand: t => noise(t, .6, .25, 1200, sfx, .5, 400), stein: t => noise(t, .3, .3, 180, sfx, .8), wumm: t => { osc('sine', 130, t, .4, .5, sfx, { to: 35 }); noise(t, .3, .35, 300, sfx, .5); },
+    flatter: t => { for (let i = 0; i < 5; i++) noise(t + i * .055, .04, .1, 1500, sfx, 1.4); osc('sine', 3200, t + .05, .07, .03, sfx, { to: 4200 }); }, husch: t => noise(t, .3, .09, 2600, sfx, .8, 1200), gack: t => { osc('square', 620, t, .06, .035, sfx, { to: 480 }); osc('square', 700, t + .1, .13, .04, sfx, { to: 420 }); }, schnurr: t => { for (let i = 0; i < 26; i++) noise(t + i * .042, .03, .16 * Math.sin(i / 26 * 3.14), 150, sfx, 2); },
     fall: t => osc('triangle', 700, t, .5, .16, sfx, { to: 90 }), menu: t => osc('triangle', 700, t, .05, .1, sfx), nein: t => { osc('square', 180, t, .1, .06, sfx); osc('square', 150, t + .1, .14, .06, sfx); }, laden: t => osc('sine', 500, t, .3, .08, sfx, { to: 1000 }), brumm: t => osc('sawtooth', 70, t, .6, .16, sfx, { to: 50 }), schluck: () => run(['C5', 'E5', 'G5', 'C6'], .08, 'sine', .13),
   };
   return {
@@ -71,6 +72,14 @@ const Ton = (() => {
       next = ac.currentTime + .1; timer = setInterval(tick, 45);
     },
     musik(k) { const n = k ? T[k] : null; if (n === cur) return; if (n && !n.mm) { n.mm = mel(n.m); n.cc = n.ch.map(chord); } cur = n; step = 0; if (ac) next = ac.currentTime + .15; },
+    /* Klangkulisse: Feuerknistern, Wind, Regen, Vögel, Grillen, Tropfen */
+    kulisse(o) {
+      if (!ac || ac.state !== 'running') return; const t = ac.currentTime; if (!this.b) { this.b = {}; for (const [k, f, q, ty] of [['wind', 380, .5, 'bandpass'], ['regen', 1900, .3, 'highpass'], ['glut', 320, .6, 'lowpass'], ['wasser', 780, .9, 'bandpass']]) { const n = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = noiseBuf; n.loop = true; b.type = ty; b.frequency.value = f; b.Q.value = q; g.gain.value = 0; n.connect(b).connect(g).connect(sfx); n.start(); this.b[k] = { g, b }; } }
+      const s = (k, v) => this.b[k].g.gain.setTargetAtTime(v, t, .35); s('wind', o.wind * .05); s('regen', o.regen * .06); s('glut', o.feuer * .10); s('wasser', o.wasser * .022); this.b.wind.b.frequency.setTargetAtTime(260 + o.boe * 520, t, .5);
+      if (Math.random() < o.feuer * .30) noise(t + Math.random() * .05, .012 + Math.random() * .03, o.feuer * (.08 + Math.random() * .3), 1100 + Math.random() * 3600, sfx, 3);
+      if (o.voegel && Math.random() < .012) { const f = 2300 + Math.random() * 1500, n = 2 + Math.random() * 4 | 0, v = .012 + Math.random() * .014; for (let i = 0; i < n; i++) osc('sine', f * (1 + (i % 2) * .12), t + i * .11, .08, v, sfx, { to: f * (i % 2 ? .86 : 1.22) }); }
+      if (o.grillen && Math.random() < .05) for (let i = 0; i < 3; i++) osc('sine', 4300, t + i * .045, .03, .008, sfx); if (o.tropfen && Math.random() < .009) { const f = 900 + Math.random() * 700; osc('sine', f, t, .1, .03, mus, { to: f * 1.7 }); }
+    },
     fx(k) { if (ac && FX[k]) FX[k](ac.currentTime); },
     stumm() { mute = !mute; if (master) master.gain.value = mute ? 0 : .8; return mute; },
     pause(p) { if (ac) p ? ac.suspend() : ac.resume(); },

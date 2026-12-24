@@ -202,13 +202,16 @@ const KARTEN = {
   haus() {
     const K = new Karte('haus', 'Lampenwerkstatt', 20, 12, 'v', { art: 'haus', musik: 'dorf', dunkel: .16, tapete: R.teal });
     K.feld(3, 1, 14, 10, '#').feld(4, 3, 12, 7, 'h').feld(7, 5, 6, 3, 'r').feld(9, 10, 2, 1, 'h');
-    K.prop(S.bett, 5, 5.3, [40, 48]).prop(S.regal, 8.2, 3.3, [64, 14]).prop(S.ofen, 11.4, 3.4, [48, 20]).prop(S.regal, 14.6, 3.3, [64, 14]).prop(S.tisch, 13.8, 7.6, [60, 24]).prop(S.fass, 4.6, 9.7, [28, 14]).prop(S.kiste, 15.3, 9.8, [32, 18]);
+    K.prop(S.bett, 4.9, 5.4, [40, 48]).prop(S.regal, 7.6, 3.3, [64, 14]).prop(S.werkbank, 14.3, 3.75, [92, 24]).prop(S.tisch, 13.9, 7.5, [60, 24]).prop(S.fass, 4.6, 9.7, [28, 14]).prop(S.kiste, 15.3, 9.8, [32, 18]).prop(S.pflanze, 14.2, 9.75, [20, 10]).prop(S.hocker, 12.3, 7.7, [20, 10]).prop(S.garnkorb, 6, 7.4, [24, 12]);
+    K.prop(S.fenster[0], 5, 2.62, null, { fenster: 1 }).prop(S.bild2, 9.05, 2.1, null).prop(S.bild1, 12.75, 1.98, null).prop(S.kraeuter, 14.6, 1.95, null); K.sperr(9.5 * 32, 3 * 32, 88, 18);
+    K.ent('kamin', 10.8, 3.55).ent('standuhr', 16.3 - 1, 5.9).ent('katze', 8.4, 5.1).ent('kerze', 14.22, 7.5, { z0: 34 }).ent('haengelampe', 5.8, 9.2);
     K.ausgang(9, 10.6, 2, .5, 'dorf', 9, 11.7, 'down'); K.ent('npc', 11, 6.2, { wer: 'ottilie' }); return K.fertig();
   },
   laden() {
     const K = new Karte('laden', 'Knopf & Kram', 20, 12, 'v', { art: 'haus', musik: 'dorf', dunkel: .12, tapete: R.coral });
     K.feld(4, 1, 12, 10, '#').feld(5, 3, 10, 7, 'h').feld(8, 7, 4, 2, 'r').feld(9, 10, 2, 1, 'h');
-    K.prop(S.regal, 6.2, 3.3, [64, 14]).prop(S.regal, 13.6, 3.3, [64, 14]).prop(S.theke, 10, 5.9, [128, 26]).prop(S.fass, 5.6, 9.6, [28, 14]).prop(S.kiste, 14.3, 9.6, [32, 18]);
+    K.prop(S.fenster[0], 10, 2.6, null, { fenster: 1 }).prop(S.bild1, 11.6, 2.1, null).prop(S.garnkorb, 13.6, 7.2, [24, 12]).prop(S.pflanze, 5.7, 7, [20, 10]); K.ent('ofen', 14.35, 5.4).ent('haengelampe', 7.4, 7.6).ent('haengelampe', 12.4, 7.6);
+    K.prop(S.regal, 6.2, 3.3, [64, 14]).prop(S.regal, 13, 3.3, [64, 14]).prop(S.theke, 10, 5.9, [128, 26]).prop(S.fass, 5.6, 9.6, [28, 14]).prop(S.kiste, 14.3, 9.6, [32, 18]);
     K.ausgang(9, 10.6, 2, .5, 'dorf', 35, 10.7, 'down'); K.ent('npc', 10, 4.9, { wer: 'pia', reich: 70 }); return K.fertig();
   },
   dorf() {
@@ -228,7 +231,7 @@ const KARTEN = {
     for (const [s, x, y] of [['schilf', 18.8, 26], ['schilf', 27.4, 27.6], ['schilf', 19.4, 28.8]]) K.prop(S[s], x, y, null); K.prop(S.seerose, 20.6, 27.2, null, { flach: 1 }).prop(S.seerose, 25.6, 26.6, null, { flach: 1 });
     for (const [s, x, y, b] of [['rosen', 5, 11.4, [36, 14]], ['rosen', 12.9, 11.6, [36, 14]], ['busch', 30.9, 10.4, [36, 14]], ['busch', 39.2, 10.4, [36, 14]], ['fass', 6, 28.2, [26, 14]], ['stumpf', 27, 8, [34, 18]], ['stein', 7, 18, [34, 18]], ['stamm', 36, 14.6, [92, 22]]]) K.prop(S[s], x, y, b);
     for (const [i, x, y] of [[1, 13, 7], [3, 16, 7], [0, 28, 6], [2, 40.6, 12.4], [5, 4, 15], [1, 4, 20], [4, 6, 23], [3, 41, 28], [0, 30, 29.4], [6, 13.6, 17.4]]) K.prop(S.baum[i], x, y, [26, 16], { baum: 1 });
-    K.ent('truhe', 22.4, 6.6, { inh: 'knopf30', id: 'dorfN' }).ent('truhe', 23, 29.9, { inh: 'docht', id: 'steg' });
+    K.ent('lagerfeuer', 29.4, 24.6).prop(S.sitzstamm, 27.8, 25.2, [40, 12]).prop(S.sitzstamm, 31.2, 25, [40, 12]).ent('truhe', 22.4, 6.6, { inh: 'knopf30', id: 'dorfN' }).ent('truhe', 23, 29.9, { inh: 'docht', id: 'steg' });
     K.ent('npc', 11.8, 29.2, { wer: 'bruno' }).ent('npc', 36.6, 22.6, { wer: 'hinnerk' }).ent('npc', 18.6, 18.8, { wer: 'lotte' }).ent('npc', 25.8, 13.6, { wer: 'emil' }).ent('ottDraussen', 13, 14.2);
     streuen(K, 5, 210, [['gras'], ['blume1'], ['blume2'], ['blume3'], ['blume4'], ['lupine'], ['pilz'], ['stein2', [22, 8]], ['farn']].filter(a => a[0] !== 'gras')); const r = r_(8); for (let i = 0; i < 40; i++) { const x = 3 + r() * 40, y = 5 + r() * 25; if (K.g[y | 0][x | 0] === 'g' && !K.at(x * 32, y * 32)) K.ent('gras', x, y); }
     K.ausgang(45.4, 15, .6, 3, 'wald', 1.6, 21, 'right', { braucht: 'docht' }); return K.fertig();
@@ -243,6 +246,7 @@ const KARTEN = {
     K.props = K.props; K.ent('wurzeltor', 45, 12.2); K.ausgang(44.6, 11.6, .8, .6, 'w1', 10, 10.5, 'up', { nur: 'klein', braucht: 'tor' });
     K.ent('mittag', 28, 17.4, { erst: 1 }).ent('mittag', 40.4, 15.6).ent('mittag', 47.6, 26.2);
     K.prop(S.stamm, 31.6, 24, [92, 20]).prop(S.loch, 33.2, 20.6); K.ausgang(32.8, 20, .8, .5, 'winz', 18, 22.4, 'up', { nur: 'klein' });
+    K.ent('lagerfeuer', 16, 17.5, { kessel: 1 }).prop(S.sitzstamm, 16.1, 15.9, [40, 12]);
     K.ent('ruinentor', 24, 33.4); K.sperr(23.2 * 32, 31.8 * 32, 52, 46); K.ausgang(23.5, 33.3, 1, .5, 'ruine', 10, 10.5, 'up');
     for (const [x, y] of [[20.4, 33], [27.8, 33], [20.8, 36.6], [27.4, 36.8]]) K.prop(S.saeule, x, y, [34, 16]);
     // Zweigsteg zur Insel: trägt nur Kleine
@@ -262,7 +266,7 @@ const KARTEN = {
     K.prop(S.schnecke[0], 14, 10.6, [120, 40]).prop(S.schnecke[1], 22, 10.8, [120, 40]).prop(S.schnecke[2], 7.4, 10.4, [120, 40]);
     K.prop(S.eichel, 11.4, 16.8, [28, 14]).prop(S.eichel, 26, 13.6, [28, 14]).prop(S.riesenpilz[0], 10, 14.6, [22, 12], { baum: 1 }).prop(S.riesenpilz[1], 31.4, 11, [22, 12], { baum: 1 }).prop(S.riesenpilz[0], 25.4, 7.4, [22, 12], { baum: 1 }).prop(S.blatt[0], 15.4, 19, null, { flach: 1 }).prop(S.blatt[1], 21.6, 14, null, { flach: 1 }).prop(S.blatt[0], 29.6, 11.4, null, { flach: 1 });
     K.prop(S.loch, 29, 6.4, [30, 10]); K.sperr(28.7 * 32, 6 * 32, 20, 14, FREI); K.ausgang(28.5, 5.9, 1, .8, 'gang', 10, 10.5, 'up');
-    K.ent('npc', 18, 12.4, { wer: 'brumm' }).ent('npc', 13, 15.4, { wer: 'zirp' }).ent('npc', 25.6, 10.6, { wer: 'mohn' }).ent('npc', 8.6, 12.6, { wer: 'tupf' }).ent('truhe', 5, 12.6, { inh: 'knopf30', id: 'winzW' });
+    K.ent('lagerfeuer', 14.9, 16.2).prop(S.sitzstamm, 14.7, 17.9, [40, 12]).ent('npc', 18, 12.4, { wer: 'brumm' }).ent('npc', 13, 15.4, { wer: 'zirp' }).ent('npc', 25.6, 10.6, { wer: 'mohn' }).ent('npc', 8.6, 12.6, { wer: 'tupf' }).ent('truhe', 5, 12.6, { inh: 'knopf30', id: 'winzW' });
     streuen(K, 9, 90, [['pilz'], ['stein2', [22, 8]], ['blatt0'], ['farn']].filter(a => a[0] !== 'blatt0')); K.ausgang(16, 25.3, 4, .7, 'wald', 33.2, 21.4, 'down', { klein: 1 }); return K.fertig();
   },
 };

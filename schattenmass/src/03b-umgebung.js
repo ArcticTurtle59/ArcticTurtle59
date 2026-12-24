@@ -99,7 +99,8 @@ function holz(b, x, y, w, h, rp = R.wood, hoch = false, k = 3) { const s = x * 7
 function steine(b, x, y, w, h, rp, bw, bh, r) { b.rect(x, y, w, h, rp[0]); for (let j = 0, q = 0; j < h; j += bh, q++) for (let i = -(q & 1) * bw / 2; i < w; ) { const W = bw * (.7 + r() * .6) | 0, k = 2 + (r() * 2 | 0); for (let v = 0; v < bh - 1; v++) for (let u = 0; u < W - 1; u++) { const X = i + u, Y = j + v; if (X < 0 || X >= w || Y >= h || (u === 0 || u === W - 2) && (v === 0 || v === bh - 2)) continue; const n = noise2((x + X) / 3, (y + Y) / 3, 4); b.px(x + X, y + Y, rp[clamp(k + (v === 0 || u === 0 ? 1 : v === bh - 2 || u === W - 2 ? -1 : 0) + (n > .78 ? 1 : n < .16 ? -1 : 0), 0, rp.length - 1)]); } i += W; } }
 function ranke(b, x, y, n, r, rp, bl) { for (let k = 0; k < n; k++) { x += (r() - .5) * 3; y -= 1.6; b.px(x, y, rp[1]); if (r() < .75) blatt(b, x + (r() - .5) * 8, y + (r() - .5) * 4, rp, 2 + (r() * 4 | 0), r); if (bl && r() < .1) { const X = x + (r() - .5) * 8; b.rect(X, y, 2, 2, bl[3]); b.px(X, y, bl[4]); } } }
 
-function hausNeu(o) {
+function hausNeu(o) { const s = hausMalen(o), w = o.w * 32; s.rauch = [(o.kamin ?? w * .76) + (o.kaminw || 17) / 2 + 18 - s.ax, 21 + 0 - s.ay]; return s; }
+function hausMalen(o) {
   const w = o.w * 32, wH = 60, rH = o.rh || 76, H = wH + rH + 40, PW = w + 36;
   return mk(PW, H + 8, PW / 2, H, b => {
     const r = mulberry(o.seed), x0 = 18, y1 = H - 1, yw = y1 - wH, P = o.wand || R.cream, D = o.tuer || R.teal, F = o.fach || R.boots, X0 = x0 + 6, X1 = x0 + w - 6;
@@ -154,6 +155,10 @@ function hausNeu(o) {
     for (const [k, q] of o.deko || []) { const x = x0 + q, y = y1 + 3; if (k === 'holz') { for (let j = 0; j < 3; j++) for (let i = 0; i < 4 - j; i++) { const X = x + i * 9 + j * 4.5, Y = y - 5 - j * 7; b.ell(X, Y, 4.8, 4.2, R.bark); b.ell(X, Y, 3.6, 3, [R.cream[1], R.cream[2]]); b.ell(X, Y, 1.4, 1.2, [R.wood[2]]); } } if (k === 'sack') { for (const i of [0, 13]) { b.ell(x + i, y - 8, 7.6, 9, R.cream, { b: -.12 }); b.rect(x + i - 3, y - 18, 6, 3, R.cream[2]); b.rect(x + i - 3, y - 16, 6, 1, R.coral[2]); b.line(x + i - 2, y - 8, x + i + 2, y - 8, R.cream[0]); } } if (k === 'korb') { b.ell(x, y - 6, 9, 6.4, R.wood); for (let i = -7; i < 8; i += 3) b.line(x + i, y - 9, x + i, y - 2, R.wood[1]); for (let i = 0; i < 6; i++) b.ell(x - 6 + i * 2.5, y - 11 - (i & 1) * 2, 2.8, 2.8, i % 2 ? R.red : R.shellG); } if (k === 'topf') { b.poly([[x - 6, y - 9], [x + 6, y - 9], [x + 4, y], [x - 4, y]], R.rust); b.rect(x - 7, y - 11, 14, 3, R.rust[3]); for (let i = 0; i < 40; i++) blatt(b, x + (r() - .5) * 15, y - 13 - r() * 12, RL.farn, 2 + (r() * 4 | 0), r); for (let i = 0; i < 5; i++) b.ell(x - 6 + r() * 12, y - 14 - r() * 10, 1.8, 1.8, R.coral); } }
   });
 }
+function windig() { // was im Wind lebt: 1 = Baumkrone, 2 = biegsame Pflanze
+  for (const s of [...S.baum, ...S.tanne, S.eiche]) s.wind = 1; for (const s of S.tanne) s.weht = .7; S.eiche.weht = .8; S.eiche.glut = 1; for (const s of [S.busch, S.beere, S.rosen]) { s.wind = 1; s.weht = .5; }
+  for (const k of ['farn', 'blume1', 'blume2', 'blume3', 'blume4', 'lupine', 'sonnenblume', 'schilf']) S[k].wind = 2; for (const s of [...S.halm, S.gras[0]]) s.wind = 2; for (const s of S.halm) s.weht = 1.5;
+}
 function buildUmgebung() {
   S.baum = [baumLinde(3, RL.linde), baumLinde(18, RL.apfel, { frucht: R.red }), baumLinde(23, RL.ahorn), baumBirke(5), baumLinde(41, RL.gold), baumBirke(12), baumLinde(57, RL.linde)]; S.tanne = [baumTanne(4), baumTanne(9)]; S.eiche = dieEiche();
   S.haus1 = hausNeu({ w: 6, seed: 2, dach: R.slate, win: [38, 154], schild: 'lampe', tuer: R.coral, gaube: 60, efeu: 4, deko: [['holz', 134], ['topf', 60]] });
@@ -203,4 +208,5 @@ function buildUmgebung() {
   });
   S.mittag = [mittag(0), mittag(1)];
   S.kuerbis = mk(42, 40, 21, 35, b => { const r = mulberry(3); for (let i = 0; i < 16; i++) blatt(b, 4 + r() * 34, 28 + r() * 7, RL.farn, 2 + (r() * 4 | 0), r); for (const [x, w, k] of [[9, 8, -.05], [33, 8, -.18], [15, 8, .02], [27, 8, -.08], [21, 8, .05]]) b.ell(x, 22, w, 11, R.pumpkin, { b: k }); for (const x of [12, 18, 25, 30]) b.line(x, 14, x, 30, R.pumpkin[1]); b.line(21, 12, 24, 5, R.moss[1], 4); b.line(20, 12, 23, 5, R.moss[3]); b.line(24, 6, 31, 9, R.moss[2]); });
+  windig();
 }

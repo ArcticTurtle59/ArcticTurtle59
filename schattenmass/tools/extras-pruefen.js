@@ -15,6 +15,7 @@ const { chromium } = require('playwright'), path = require('path'), url = 'file:
   for (const k in r) T(k + (r[k] === true ? '' : ' ' + r[k]), r[k] === true);
   const q = await c.newPage(); q.on('pageerror', e => { ok = false; console.log('FEHLER', e.message); }); await q.goto(url); await q.waitForTimeout(600); await q.keyboard.press('Enter'); await q.waitForTimeout(1800);
   T('Weiterspielen nach Neuladen', await q.evaluate(() => SM.sp.szene === 'spiel' && SM.sp.K.id === 'wald' && SM.sp.save.perlen === 2)); const x0 = await q.evaluate(() => SM.J.x); await q.keyboard.down('d'); await q.waitForTimeout(700); await q.keyboard.up('d'); T('Echte Tastatur bewegt Juna', await q.evaluate(x => SM.J.x > x + 20, x0));
-  const ms = await q.evaluate(() => { const t = performance.now(); for (let i = 0; i < 200; i++) { SM.schritt(); SM.zeige(); } return (performance.now() - t) / 200; }); T(`Rechenzeit pro Bild ${ms.toFixed(1)} ms (Ziel unter 16)`, ms < 16);
+  const ms = await q.evaluate(() => { const t = performance.now(); for (let i = 0; i < 200; i++) { SM.schritt(); SM.zeichnen(); } return (performance.now() - t) / 200; }); T(`Rechenzeit pro Bild ohne Grafikkarte ${ms.toFixed(1)} ms (Ziel unter 10)`, ms < 10);
+  await q.evaluate(() => { SM.ohneKarte(); SM.lade('dorf', 22, 20, 'down'); for (let i = 0; i < 30; i++) { SM.schritt(); SM.zeige(); } }); T('Ersatzdarstellung ohne Grafikkarte läuft', true); if (process.argv[2]) await q.screenshot({ path: process.argv[2] + '/ersatz.png' });
   await b.close(); process.exit(ok ? 0 : 1);
 })();
